@@ -1,4 +1,4 @@
-#DATA CREATION
+# DATA CREATION
 
 ``````
 # importing libraries
@@ -418,7 +418,7 @@ with open('Pickles/tfidf.pickle', 'wb') as output:
     pickle.dump(tfidf, output)
 ``````
 
-#Multinomial Naïve Bayes
+# Multinomial Naïve Bayes
 ``````
 # importing libraries
 
@@ -505,8 +505,8 @@ with open('Models/df_models_mnbc.pickle', 'wb') as output:
     pickle.dump(df_models_mnbc, output)
 ``````
 
-#MODEL TRAINING
-##RANDOM FOREST
+# MODEL TRAINING
+## RANDOM FOREST
 ``````
 # importing libraries
 
@@ -584,7 +584,7 @@ random_grid = {'n_estimators': n_estimators,
                'min_samples_leaf': min_samples_leaf,
                'bootstrap': bootstrap}
 
-pprint(random_grid)
+print(random_grid)
 
 # First create the base model to tune
 rfc = RandomForestClassifier(random_state=8)
@@ -670,7 +670,7 @@ print("Classification report")
 print(classification_report(labels_test,rfc_pred))
 ``````
 
-##CONFUSION MATRIX
+## CONFUSION MATRIX
 ``````
 
 aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')
@@ -770,7 +770,7 @@ random_grid = {'C': C,
               'probability': probability
              }
 
-pprint(random_grid)
+print(random_grid)
 
 # First create the base model to tune
 svc = svm.SVC(random_state=8)
