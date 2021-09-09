@@ -1,6 +1,6 @@
 #DATA CREATION
 
-...
+``````
 # importing libraries
 !pip install GoogleNews
 !pip install newspaper3k
@@ -90,11 +90,11 @@ df_final_news = pd.DataFrame(pd.concat(frames,ignore_index = True))
 
 # saving the dataframe to csv
 df_final_news = df_final_news.to_csv('/content/drive/MyDrive/Feature Engineering.csv')
-...
+``````
 
 # EXPLORATORY DATA ANALYSIS
 
-...
+``````
 # importing libraries
 
 import pandas as pd
@@ -186,10 +186,10 @@ sns.boxplot(data=df_95, x='Category', y='News_length');
 
 with open('News_dataset.pickle', 'wb') as output:
     pickle.dump(df, output)
-...
+``````
 
 # FEATURE ENGINEERING
-...
+``````
 # importing libraries
 
 import pickle
@@ -416,10 +416,10 @@ with open('Pickles/labels_test.pickle', 'wb') as output:
 # TF-IDF object
 with open('Pickles/tfidf.pickle', 'wb') as output:
     pickle.dump(tfidf, output)
-...
+``````
 
 #Multinomial Naïve Bayes
-...
+``````
 # importing libraries
 
 import pickle
@@ -503,11 +503,11 @@ with open('Models/best_mnbc.pickle', 'wb') as output:
     
 with open('Models/df_models_mnbc.pickle', 'wb') as output:
     pickle.dump(df_models_mnbc, output)
-...
+``````
 
 #MODEL TRAINING
 ##RANDOM FOREST
-...
+``````
 # importing libraries
 
 import pickle
@@ -668,10 +668,10 @@ print(accuracy_score(labels_test, rfc_pred))
 # Classification report
 print("Classification report")
 print(classification_report(labels_test,rfc_pred))
-...
+``````
 
 ##CONFUSION MATRIX
-...
+``````
 
 aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')
 conf_matrix = confusion_matrix(labels_test, rfc_pred)
@@ -693,10 +693,10 @@ with open('Models/best_rfc.pickle', 'wb') as output:
     
 with open('Models/df_models_rfc.pickle', 'wb') as output:
     pickle.dump(df_models_rfc, output)
-...
+``````
 
 #SUPPORT VECTOR MACHINE
-...
+``````
 # importing libraries
 
 import pickle
@@ -871,4 +871,4 @@ with open('Models/best_svc.pickle', 'wb') as output:
     
 with open('Models/df_models_svc.pickle', 'wb') as output:
     pickle.dump(df_models_svc, output)
-...
+``````
