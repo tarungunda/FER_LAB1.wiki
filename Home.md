@@ -439,7 +439,7 @@ with open('Pickles/labels_test.pickle', 'wb') as output:
 with open('Pickles/tfidf.pickle', 'wb') as output:
     pickle.dump(tfidf, output)
 ``````
-
+# MODEL TRAINING
 # Multinomial Naïve Bayes
 ``````
 # importing libraries
@@ -484,6 +484,9 @@ path_labels_test = "Pickles/labels_test.pickle"
 with open(path_labels_test, 'rb') as data:
     labels_test = pickle.load(data)
 
+print(features_train.shape)
+print(features_test.shape)
+
 # Cross-Validation for Hyperparameter tuning
 
 mnbc = MultinomialNB()
@@ -524,6 +527,16 @@ plt.show()
 
 # Let's save the model and this dataset:
 
+d = {
+     'Model': 'Multinomial Naïve Bayes',
+     'Training Set Accuracy': accuracy_score(labels_train, mnbc.predict(features_train)),
+     'Test Set Accuracy': accuracy_score(labels_test, mnbc_pred)
+}
+
+df_models_mnbc = pd.DataFrame(d, index=[0])
+
+df_models_mnbc
+
 with open('Models/best_mnbc.pickle', 'wb') as output:
     pickle.dump(mnbc, output)
     
@@ -531,7 +544,7 @@ with open('Models/df_models_mnbc.pickle', 'wb') as output:
     pickle.dump(df_models_mnbc, output)
 ``````
 
-# MODEL TRAINING
+
 ## RANDOM FOREST
 ``````
 # importing libraries
@@ -713,7 +726,7 @@ plt.title('Confusion matrix')
 plt.show()
 
 ``````
-![EDA7](https://user-images.githubusercontent.com/17682551/132615599-2216be84-b94b-4bdf-b7cf-61bd8a899144.png)
+![EDA8](https://user-images.githubusercontent.com/17682551/132617175-69e3ee6d-7c88-4b98-8a28-3d3bc5ccdf59.png)
 ``````
 
 # Let's save the model and this dataset:
@@ -893,6 +906,10 @@ plt.ylabel('Predicted')
 plt.xlabel('Actual')
 plt.title('Confusion matrix')
 plt.show()
+
+``````
+![EDA9](https://user-images.githubusercontent.com/17682551/132617283-5e19422a-fbc5-4574-948d-62073f446a61.png)
+``````
 
 Let's save the model and this dataset:
 
