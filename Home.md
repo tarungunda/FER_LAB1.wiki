@@ -152,6 +152,10 @@ bars = alt.Chart(df2).mark_bar(size=50).encode(
     PercentOfTotal="datum.id / datum.TotalArticles"
 )
 
+``````
+![EDA2](https://user-images.githubusercontent.com/17682551/132614219-ab56a338-d70c-4888-89b7-e6bfda05c40a.png)
+``````
+
 text = bars.mark_text(
     align='center',
     baseline='bottom',
@@ -170,12 +174,19 @@ df['News_length'] = df['Content'].str.len()
 plt.figure(figsize=(12.8,6))
 sns.distplot(df['News_length']).set_title('News length distribution');
 
+``````
+![EDA3](https://user-images.githubusercontent.com/17682551/132614339-80adf4dc-8e84-4407-964d-083a1597185c.png)
+``````
 df['News_length'].describe()
 
 quantile_95 = df['News_length'].quantile(0.95)
 df_95 = df[df['News_length'] < quantile_95]
 plt.figure(figsize=(12.8,6))
 sns.distplot(df_95['News_length']).set_title('News length distribution');
+
+``````
+![EDA4](https://user-images.githubusercontent.com/17682551/132614461-b8319934-29d6-4945-b437-f00197e7fb6b.png)
+``````
 
 df_more10k = df[df['News_length'] > 10000]
 len(df_more10k)
@@ -185,9 +196,16 @@ df_more10k['Content'].iloc[0]
 plt.figure(figsize=(12.8,6))
 sns.boxplot(data=df, x='Category', y='News_length', width=.5);
 
+``````
+![EDA5](https://user-images.githubusercontent.com/17682551/132614638-3a15e402-2aab-4189-a83a-921c4020e0c1.png)
+``````
+
 plt.figure(figsize=(12.8,6))
 sns.boxplot(data=df_95, x='Category', y='News_length');
 
+``````
+![EDA6](https://user-images.githubusercontent.com/17682551/132614745-73186b92-ff13-4f51-bcc4-b91bd0d173c3.png)
+``````
 with open('News_dataset.pickle', 'wb') as output:
     pickle.dump(df, output)
 ``````
@@ -500,6 +518,10 @@ plt.xlabel('Actual')
 plt.title('Confusion matrix')
 plt.show()
 
+``````
+![EDA7](https://user-images.githubusercontent.com/17682551/132615599-2216be84-b94b-4bdf-b7cf-61bd8a899144.png)
+``````
+
 # Let's save the model and this dataset:
 
 with open('Models/best_mnbc.pickle', 'wb') as output:
@@ -689,6 +711,10 @@ plt.ylabel('Predicted')
 plt.xlabel('Actual')
 plt.title('Confusion matrix')
 plt.show()
+
+``````
+![EDA7](https://user-images.githubusercontent.com/17682551/132615599-2216be84-b94b-4bdf-b7cf-61bd8a899144.png)
+``````
 
 # Let's save the model and this dataset:
 
