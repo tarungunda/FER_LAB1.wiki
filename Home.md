@@ -134,6 +134,8 @@ text = bars.mark_text(
     title = "Number of articles in each category",
 )
 
+![1](https://user-images.githubusercontent.com/17682551/132612835-24d03b3a-5b23-4f91-8818-92125b1285a2.png)
+
 df['id'] = 1
 df2 = pd.DataFrame(df.groupby('Category').count()['id']).reset_index()
 
